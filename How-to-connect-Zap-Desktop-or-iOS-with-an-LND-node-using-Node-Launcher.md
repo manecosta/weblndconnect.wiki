@@ -67,16 +67,24 @@ Open `lnd.conf` in a text editor and add/edit the following lines:
 
 `tlsextraip=<your_local_IP>`
 
+This will define a new IP to be added to your node's certificates so that _Lnd_ can accept connections on it
+
 `rpclisten=0.0.0.0:10009`
+
+This will make it so that _Lnd_ can accept incoming management connections through any IP (in particular your local IP address)
 
 Save and exit
 
 **e.** Still within that same `Lnd` folder delete `tls.cert` and `tls.key` files
 
+We need to delete those because they need to be generated again with the new valid IP
+
 **f.** Click _Launch LND_ button in _Node Launcher_
 
 If you don't yet have a wallet you'll need to create one. Do this by clicking the _create_ button in the _LND Wallet_ section of _Node Launcher_
 If you already have a wallet, you'll be asked to unlock it. If this is the first time you open LND you'll need to go back to _Node Launcher_ and click the _unlock_ button in the _LND Wallet_ section. Otherwise, _Node Launcher_ should unlock it automatically.
+
+Launching _Lnd_ will have the side effect of generating new `tls.cert` and `tls.key` with the new added valid IP
 
 **g.** Wait for _LND_ to catch up with the blockchain
 
@@ -90,6 +98,8 @@ You'll now it's ready to work when you start seeing messages like:
 **h.** Go back to the `Lnd` folder where you previously found `lnd.conf`. You should see new `tls.cert` and `tls.key` files in there. Grab `tls.cert` file into some usb pen drive or just keep it some way you can copy it over to the other machine where you want to run _Zap Desktop_ from.
 
 **i.** On that `Lnd` folder now navigate into `data` then `chain` then `bitcoin` then `mainnet`/`testnet`. You'll see a `admin.macaroon` file. Grab that file also and copy it over to the other machine together with `tls.cert`.
+
+You need these 2 files to be able to connect to your node. `tls.cert` will make sure you're connecting to your node and not being tricked into connecting to another one and `admin.macaroons` will serve as your authentication
 
 **j.** Go to your other machine and open up _Zap Desktop_
 
@@ -127,16 +137,24 @@ Open `lnd.conf` in a text editor and add/edit the following lines:
 
 `tlsextraip=<your_local_IP>`
 
+This will define a new IP to be added to your node's certificates so that _Lnd_ can accept connections on it
+
 `rpclisten=0.0.0.0:10009`
+
+This will make it so that _Lnd_ can accept incoming management connections through any IP (in particular your local IP address)
 
 Save and exit
 
 **e.** Still within that same `Lnd` folder delete `tls.cert` and `tls.key` files
 
+We need to delete those because they need to be generated again with the new valid IP
+
 **f.** Click _Launch LND_ button in _Node Launcher_
 
 If you don't yet have a wallet you'll need to create one. Do this by clicking the _create_ button in the _LND Wallet_ section of _Node Launcher_
 If you already have a wallet, you'll be asked to unlock it. If this is the first time you open LND you'll need to go back to _Node Launcher_ and click the _unlock_ button in the _LND Wallet_ section. Otherwise, _Node Launcher_ should unlock it automatically.
+
+Launching _Lnd_ will have the side effect of generating new `tls.cert` and `tls.key` with the new added valid IP
 
 **g.** Wait for _LND_ to catch up with the blockchain
 
@@ -162,6 +180,8 @@ On `Certificate File (tls.cert)` navigate to your `tls.cert` file which was next
 On `Macaroon File (admin.macaroon)` navigate to your `admin.macaroon` file which should sit in a sub folder of the folder where you found `tls.cert`. Go from that folder into `data` then `chain` then `bitcoin` then `mainnet`/`testnet`.
 
 Now click _Generate_ and you should see a big QRCode showing. If it is too big to fully show on your screen you can adjust the `QR Code Scale` value to something lower.
+
+What _Web LND Connect_ is doing is that it is encoding all your connection details (host and port) and the files needed to connect to your node (`tls.cert` and `admin.macaroon`). `tls.cert` will make sure you're connecting to your node and not being tricked into connecting to another one and `admin.macaroons` will serve as your authentication
 
 **j.** Grab your iPhone and open the _Zap iOS_ app
 
