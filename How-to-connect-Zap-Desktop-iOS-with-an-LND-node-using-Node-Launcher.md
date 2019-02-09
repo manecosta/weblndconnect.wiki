@@ -109,7 +109,65 @@ You should now be able to use _Zap Desktop_ to interact with your _LND_ node
 
 ## 3. Connect to LND with Zap iOS within the same local network
 
+**a.** Open _Node Launcher_
 
+**b.** Click _Launch Bitcoin_ button in _Node Launcher_
+
+You need to allow _Bitcoin Core_ time to sync up with the blockchain. This will take a few hours. Be patient!
+
+**c.** Figure out what is the local network IP address of the machine running your nodes
+
+A simple suggestion is to go to [What Is My IP?](www.whatismyip.com). You'll see something like `Your Local IP is: 192.168.1.47`. Copy that IP address somewhere you can later reference.
+
+**d.** Still on the same machine you're running the nodes, on _Node Launcher_ click _Advanced..._. On that new screen click _Show lnd.conf_
+
+This should open the folder where you have your _Lnd_ configurations
+
+Open `lnd.conf` in a text editor and add/edit the following lines:
+
+`tlsextraip=<your_local_IP>`
+
+`rpclisten=0.0.0.0:10009`
+
+Save and exit
+
+**e.** Still within that same `Lnd` folder delete `tls.cert` and `tls.key` files
+
+**f.** Click _Launch LND_ button in _Node Launcher_
+
+If you don't yet have a wallet you'll need to create one. Do this by clicking the _create_ button in the _LND Wallet_ section of _Node Launcher_
+If you already have a wallet, you'll be asked to unlock it. If this is the first time you open LND you'll need to go back to _Node Launcher_ and click the _unlock_ button in the _LND Wallet_ section. Otherwise, _Node Launcher_ should unlock it automatically.
+
+**g.** Wait for _LND_ to catch up with the blockchain
+
+This will take a while.
+You'll now it's ready to work when you start seeing messages like:
+
+`Updated vertex data for node=...`
+
+`New channel discovered! ...`
+
+**h.** Go to [Web LND Connect](https://github.com/manecosta/weblndconnect) and download the repository as a zip file by clicking on the green _Clone or download_ button and then picking _Download Zip_
+
+**i.** Unpack that zip file and open the `weblndconnect.html` file in your browser.
+
+Fill out the fields
+
+For `Lnd Host` add your local ip address (if it's not already prefilled)
+
+For `Lnd Port` add `10009` (should be prefilled also)
+
+On `Certificate File (tls.cert)` navigate to your `tls.cert` file which was next to `lnd.conf` which you previously edited
+
+On `Macaroon File (admin.macaroon)` navigate to your `admin.macaroon` file which should sit in a sub folder of the folder where you found `tls.cert`. Go from that folder into `data` then `chain` then `bitcoin` then `mainnet`/`testnet`.
+
+Now click _Generate_ and you should see a big QRCode showing. If it is too big to fully show on your screen you can adjust the `QR Code Scale` value to something lower.
+
+**j.** Grab your iPhone and open the _Zap iOS_ app
+
+Tap on _Scan_ and scan the QRCode you just generated. If everything goes well you should now be able to connect by tapping _Connect_.
+
+You should now be able to use _Zap iOS_ to interact with your _LND_ node
 
 ## 4. Connect to LND with Zap Desktop over the internet
 
