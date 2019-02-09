@@ -67,7 +67,7 @@ Open `lnd.conf` in a text editor and add/edit the following lines:
 
 `tlsextraip=<your_local_IP>`
 
-`rpclisten=<your_local_IP>:10009`
+`rpclisten=0.0.0.0:10009`
 
 Save and exit
 
@@ -127,7 +127,7 @@ Open `lnd.conf` in a text editor and add/edit the following lines:
 
 `tlsextraip=<your_local_IP>`
 
-`rpclisten=<your_local_IP>:10009`
+`rpclisten=0.0.0.0:10009`
 
 Save and exit
 
