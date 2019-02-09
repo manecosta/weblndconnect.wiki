@@ -1,0 +1,124 @@
+## Assumptions:
+
+* Using Node Launcher version 5.6.0 or above
+* Zap Desktop and/or Zap iOS installed depending on which you want to set up
+
+## Contents
+
+**1.** Connect to LND with Zap Desktop in the same machine
+
+**2.** Connect to LND with Zap Desktop in a different machine within the same local network
+
+**3.** Connect to LND with Zap iOS within the same local network
+
+**4.** Connect to LND with Zap Desktop over the internet
+
+**5.** Connect to LND with Zap iOS over the internet
+
+**6.** Troubleshooting
+
+## 1. Connect to LND with Zap Desktop in the same machine
+
+**a.** Open _Node Launcher_
+
+**b.** Click _Launch Bitcoin_ button in _Node Launcher_
+
+You need to allow _Bitcoin Core_ time to sync up with the blockchain. This will take a few hours. Be patient!
+
+**c.** Click _Launch LND_ button in _Node Launcher_
+
+If you don't yet have a wallet you'll need to create one. Do this by clicking the _create_ button in the _LND Wallet_ section of _Node Launcher_
+If you already have a wallet, you'll be asked to unlock it. If this is the first time you open LND you'll need to go back to _Node Launcher_ and click the _unlock_ button in the _LND Wallet_ section. Otherwise, _Node Launcher_ should unlock it automatically.
+
+**d.** Wait for _LND_ to catch up with the blockchain
+
+This will take a while.
+You'll now it's ready to work when you start seeing messages like:
+
+`Updated vertex data for node=...`
+
+`New channel discovered! ...`
+
+**e.** Open _Zap Desktop_
+
+**f.** Go back to _Node Launcher_ and click _Configure Zap Desktop_ within the _Zap Desktop Wallet_ section
+
+You should see all connection fields filled in _Zap Desktop_. Now just click _Next_ and then _Next_ again
+
+You should now be able to use _Zap Desktop_ to interact with your _LND_ node
+
+## 2. Connect to LND with Zap Desktop in a different machine within the same local network
+
+**a.** Open _Node Launcher_
+
+**b.** Click _Launch Bitcoin_ button in _Node Launcher_
+
+You need to allow _Bitcoin Core_ time to sync up with the blockchain. This will take a few hours. Be patient!
+
+**c.** Figure out what is the local network IP address of the machine running your nodes
+
+A simple suggestion is to go to [What Is My IP?](www.whatismyip.com). You'll see something like `Your Local IP is: 192.168.1.47`. Copy that IP address somewhere you can later reference.
+
+**d.** Still on the same machine you're running the nodes, on _Node Launcher_ click _Advanced..._. On that new screen click _Show lnd.conf_
+
+This should open the folder where you have your _Lnd_ configurations
+
+Open `lnd.conf` in a text editor and add/edit the following lines:
+
+`tlsextraip=<your_local_IP>`
+
+`rpclisten=0.0.0.0:10009`
+
+Save and exit
+
+**e.** Still within that same `Lnd` folder delete `tls.cert` and `tls.key` files
+
+**f.** Click _Launch LND_ button in _Node Launcher_
+
+If you don't yet have a wallet you'll need to create one. Do this by clicking the _create_ button in the _LND Wallet_ section of _Node Launcher_
+If you already have a wallet, you'll be asked to unlock it. If this is the first time you open LND you'll need to go back to _Node Launcher_ and click the _unlock_ button in the _LND Wallet_ section. Otherwise, _Node Launcher_ should unlock it automatically.
+
+**g.** Wait for _LND_ to catch up with the blockchain
+
+This will take a while.
+You'll now it's ready to work when you start seeing messages like:
+
+`Updated vertex data for node=...`
+
+`New channel discovered! ...`
+
+**h.** Go back to the `Lnd` folder where you previously found `lnd.conf`. You should see new `tls.cert` and `tls.key` files in there. Grab `tls.cert` file into some usb pen drive or just keep it some way you can copy it over to the other machine where you want to run _Zap Desktop_ from.
+
+**i.** On that `Lnd` folder now navigate into `data` then `chain` then `bitcoin` then `mainnet`/`testnet`. You'll see a `admin.macaroon` file. Grab that file also and copy it over to the other machine together with `tls.cert`.
+
+**j.** Go to your other machine and open up _Zap Desktop_
+
+Click the button to _Create new wallet_. Select the option to _Connect your own node_
+
+Fill out the details
+
+On `Host` write down your node's machine local IP address and port, like `192.168.1.47:10009`
+
+On `TLS Certificate` write down the path to where you copied the `tls.cert` file
+
+On `Macaroon` write down te path to where you copied the `admin.macaroon`file
+
+Click _Next_ and then _Next_ again
+
+You should now be able to use _Zap Desktop_ to interact with your _LND_ node
+
+## 3. Connect to LND with Zap iOS within the same local network
+
+
+
+## 4. Connect to LND with Zap Desktop over the internet
+
+
+
+## 5. Connect to LND with Zap iOS over the internet
+
+
+
+## 6. Troubleshooting
+
+
