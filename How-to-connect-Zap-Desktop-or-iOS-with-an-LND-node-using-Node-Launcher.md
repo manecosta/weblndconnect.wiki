@@ -5,6 +5,8 @@
 
 ## Contents
 
+There are all combinations of connections I could think of. Each section is completely self contained and can be seen as an individual tutorial.
+
 **1.** Connect to LND with Zap Desktop in the same machine
 
 **2.** Connect to LND with Zap Desktop in a different machine within the same local network
@@ -203,4 +205,6 @@ You'll need an extra step to forward a port on your router to your machine runni
 
 ## 6. Troubleshooting
 
-Nothing to see here.
+**No QRCode showing on WebLNDConnect.**
+
+Make sure you've unpacked the zip file contents into a folder and not tried to run it from inside the zip itself (allowed in Windows at least).
