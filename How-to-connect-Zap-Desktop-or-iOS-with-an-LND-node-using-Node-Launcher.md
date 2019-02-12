@@ -208,3 +208,13 @@ You'll need an extra step to forward a port on your router to your machine runni
 **No QRCode showing on WebLNDConnect.**
 
 Make sure you've unpacked the zip file contents into a folder and not tried to run it from inside the zip itself (allowed in Windows at least).
+
+**Could not connect to server on iOS**
+
+This can either mean your node is unreachable for your iOS device or you have some issue with your certificate files.
+
+We can first take a look at connectivity. Download [iNetTools (iOS)](https://itunes.apple.com/us/app/inettools-ping-dns-port-scan/id561659975?mt=8) on your iPhone. Open the app and tap the _Port Scan_ option. Fill _host name_ with the IP you're using to connect to your node (local or external IP address) and below input the port (generally `10009`). Stap _Start_.
+
+You should either see the `10009` showing up below ports or `None`. If you see the `10009` connectivity is fine. If you see `None` it means your iPhone has no connectivity to your node. Make sure the IP address actually points to the machine running your nodes. If you're accessing over a local network make sure both your iPhone and the nodes machine are connected to the same local network. Also make sure that the _Lnd_ node is running. If you're accessing over the internet, make sure that you're using the right external facing IP and that you've configured the router to correctly route that port to your node.
+
+Once you get connectivity out of the way, if you still get this issue it means that there's something wrong with the certificate files. Go back to the tutorial and make sure you've correctly set the required values in `lnd.conf` and that you deleted both `tls.cert` and then restarted _Lnd_ to generate the certificate again. Copy over `tls.cert` again plus the `admin.macaroon` files to the new machine, or import the newly generated ones into WebLndConnect again to generate a new QRCode.
