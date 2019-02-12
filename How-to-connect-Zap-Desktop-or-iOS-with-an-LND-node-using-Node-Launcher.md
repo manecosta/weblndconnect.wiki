@@ -219,7 +219,11 @@ You'll need to do something slightly different on `lnd.conf` where instead of `t
 
 ## 0. Troubleshooting
 
-**No QRCode showing on WebLNDConnect.**
+**General**
+
+If you ran previous versions of the _Node Launcher_ you might run into issues with configurations. You should delete `lnd.conf` and possibly `bitcoin.conf` also (you can use _Node Launcher_ to find the location of the file much like what is done to find the `lnd.conf` one) and restart _Node Launcher_ so it generates new ones.
+
+**No QRCode showing on WebLNDConnect**
 
 Make sure you've unpacked the zip file contents into a folder and not tried to run it from inside the zip itself (allowed in Windows at least).
 
