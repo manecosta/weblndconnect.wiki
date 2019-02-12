@@ -200,6 +200,7 @@ You should now be able to use _Zap iOS_ to interact with your _LND_ node
 ## 4. Connect to LND with Zap Desktop over the internet
 
 Work in progress...
+
 If you want to go ahead before I have the full tutorial up, it's very similar to connecting over a local network. Just grab your public address instead of the local network one.
 You'll need an extra step to forward a port on your router to your machine running the nodes. The relevant port is `10009`. You can check [How to Set Up Port Forwarding on a Router](https://www.wikihow.com/Set-Up-Port-Forwarding-on-a-Router).
 
@@ -209,6 +210,7 @@ You'll need to do something slightly different on `lnd.conf` where instead of `t
 ## 5. Connect to LND with Zap iOS over the internet
 
 Work in progress...
+
 If you want to go ahead before I have the full tutorial up, it's very similar to connecting over a local network. Just grab your public address instead of the local network one.
 You'll need an extra step to forward a port on your router to your machine running the nodes. The relevant port is `10009`. You can check [How to Set Up Port Forwarding on a Router](https://www.wikihow.com/Set-Up-Port-Forwarding-on-a-Router).
 
