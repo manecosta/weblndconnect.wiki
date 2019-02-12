@@ -41,6 +41,8 @@ You'll now it's ready to work when you start seeing messages like:
 
 `New channel discovered! ...`
 
+If you don't see _Lnd_ doing anything it might just be stuck. I've experienced this myself where the solution is to simply terminate it and start it again.
+
 **e.** Open _Zap Desktop_
 
 **f.** Go back to _Node Launcher_ and click _Configure Zap Desktop_ within the _Zap Desktop Wallet_ section
@@ -96,6 +98,8 @@ You'll now it's ready to work when you start seeing messages like:
 `Updated vertex data for node=...`
 
 `New channel discovered! ...`
+
+If you don't see _Lnd_ doing anything it might just be stuck. I've experienced this myself where the solution is to simply terminate it and start it again.
 
 **h.** Go back to the `Lnd` folder where you previously found `lnd.conf`. You should see new `tls.cert` and `tls.key` files in there. Grab `tls.cert` file into some usb pen drive or just keep it some way you can copy it over to the other machine where you want to run _Zap Desktop_ from.
 
@@ -166,6 +170,8 @@ You'll now it's ready to work when you start seeing messages like:
 `Updated vertex data for node=...`
 
 `New channel discovered! ...`
+
+If you don't see _Lnd_ doing anything it might just be stuck. I've experienced this myself where the solution is to simply terminate it and start it again.
 
 **h.** Go to [Web LND Connect](https://github.com/manecosta/weblndconnect) and download the repository as a zip file by clicking on the green _Clone or download_ button and then picking _Download Zip_
 
