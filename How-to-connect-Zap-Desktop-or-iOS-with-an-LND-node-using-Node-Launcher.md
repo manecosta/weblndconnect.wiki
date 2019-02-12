@@ -203,11 +203,17 @@ Work in progress...
 If you want to go ahead before I have the full tutorial up, it's very similar to connecting over a local network. Just grab your public address instead of the local network one.
 You'll need an extra step to forward a port on your router to your machine running the nodes. The relevant port is `10009`. You can check [How to Set Up Port Forwarding on a Router](https://www.wikihow.com/Set-Up-Port-Forwarding-on-a-Router).
 
+Since your external IP address can change, one good option is to use a dynamic dns service. A suggestion is the [NoIP.com](https://www.noip.com/) service. In that case you should setup an account, create a new domain name for yourself and download the automatic updater to your node machine so it keeps the domain name updated with the IP as it changes.
+You'll need to do something slightly different on `lnd.conf` where instead of `tlsextraip=<yourip>` you actually set `tlsextradomain=<yourdomain>`.
+
 ## 5. Connect to LND with Zap iOS over the internet
 
 Work in progress...
 If you want to go ahead before I have the full tutorial up, it's very similar to connecting over a local network. Just grab your public address instead of the local network one.
 You'll need an extra step to forward a port on your router to your machine running the nodes. The relevant port is `10009`. You can check [How to Set Up Port Forwarding on a Router](https://www.wikihow.com/Set-Up-Port-Forwarding-on-a-Router).
+
+Since your external IP address can change, one good option is to use a dynamic dns service. A suggestion is the [NoIP.com](https://www.noip.com/) service. In that case you should setup an account, create a new domain name for yourself and download the automatic updater to your node machine so it keeps the domain name updated with the IP as it changes.
+You'll need to do something slightly different on `lnd.conf` where instead of `tlsextraip=<yourip>` you actually set `tlsextradomain=<yourdomain>`.
 
 ## 0. Troubleshooting
 
