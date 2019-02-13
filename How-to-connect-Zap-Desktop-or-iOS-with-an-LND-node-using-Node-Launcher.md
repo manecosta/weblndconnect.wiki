@@ -63,6 +63,10 @@ You need to allow _Bitcoin Core_ time to sync up with the blockchain. This will 
 
 A simple suggestion is to go to [What Is My IP?](www.whatismyip.com). You'll see something like `Your Local IP is: 192.168.1.47`. Copy that IP address somewhere you can later reference.
 
+If you don't see the `Your Local IP is: ...` section it might be unable to get it. Local IP addresses are generally of the form `192.168.X.X` or `10.X.X.X`. If you're getting something different it's likely not your local IP address.
+
+Go on Google and search how to find your local IP address for the specific Operating System you're on.
+
 **d.** Still on the same machine you're running the nodes, on _Node Launcher_ click _Advanced..._. On that new screen click _Show lnd.conf_
 
 This should open the folder where you have your _Lnd_ configurations
@@ -134,6 +138,10 @@ You need to allow _Bitcoin Core_ time to sync up with the blockchain. This will 
 **c.** Figure out what is the local network IP address of the machine running your nodes
 
 A simple suggestion is to go to [What Is My IP?](www.whatismyip.com). You'll see something like `Your Local IP is: 192.168.1.47`. Copy that IP address somewhere you can later reference.
+
+If you don't see the `Your Local IP is: ...` section it might be unable to get it. Local IP addresses are generally of the form `192.168.X.X` or `10.X.X.X`. If you're getting something different it's likely not your local IP address.
+
+Go on Google and search how to find your local IP address for the specific Operating System you're on.
 
 **d.** Still on the same machine you're running the nodes, on _Node Launcher_ click _Advanced..._. On that new screen click _Show lnd.conf_
 
